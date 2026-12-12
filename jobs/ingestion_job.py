@@ -1,27 +1,74 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# dependencies = [
+#   "pymongo",
+#   "pyyaml",
+# ]
+# ///
 # MAGIC %pip install pymongo pyyaml
+
 # COMMAND ----------
+
 dbutils.library.restartPython()
+
 # COMMAND ----------
-# MAGIC %md
-# MAGIC # 02 — Ingestão genérica
-# MAGIC Informe o caminho absoluto da raiz do projeto no Workspace (Git folder). Não é o caminho do volume.
-# COMMAND ----------
+
 import sys
+from pathlib import Path
 
 dbutils.widgets.text("project_root", "")
 dbutils.widgets.text("config_file", "collections.json")
 dbutils.widgets.text("collection", "all")
-root = dbutils.widgets.get("project_root").strip()
-assert root.startswith("/Workspace/"), "Informe project_root absoluto /Workspace/..."
-sys.path.insert(0, root)
-from src.pipeline import run_pipeline
 
+root = dbutils.widgets.get("project_root").strip()
+config_file = dbutils.widgets.get("config_file")
+collection = dbutils.widgets.get("collection")
+
+assert root.startswith("/Workspace/"), \
+    "Informe o caminho absoluto do projeto."
+
+assert Path(root).exists(), \
+    "Pasta do projeto não encontrada."
+
+assert (Path(root) / "src" / "pipeline.py").exists(), \
+    "Arquivo pipeline.py não encontrado."
+
+if root not in sys.path:
+    sys.path.insert(0, root)
+
+from src.pipeline import run_pipeline
 from src.configuration import read_config
-cfg = read_config(root, dbutils.widgets.get("config_file"), dbutils.widgets.get("collection"))
+
+cfg = read_config(root, config_file, collection)
+
+print("Configurações carregadas com sucesso!")
+print("Caminho:", root)
+print("Banco:", cfg["database"])
+print("Função disponível:", callable(run_pipeline))
+print("Coleção selecionada:", collection)
+
+print("\nColeções que serão processadas:")
+
+for spec in cfg["collections"]:
+    print("-", spec["collection"])
+
 # COMMAND ----------
+
 run_id = run_pipeline(spark, dbutils, cfg)
-dbutils.jobs.taskValues.set(key="ingestion_id", value=run_id)
+
+dbutils.jobs.taskValues.set(
+    key="ingestion_id",
+    value=run_id
+)
+
 # COMMAND ----------
+
 from pyspark.sql import functions as F
-display(spark.table(cfg["control_table"]).filter(F.col("_ingestion_id") == run_id))
+
+display(
+    spark.table(cfg["control_table"])
+    .filter(F.col("_ingestion_id") == run_id)
+    .orderBy("collection")
+)

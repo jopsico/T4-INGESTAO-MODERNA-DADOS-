@@ -1,13 +1,29 @@
+
 # Registro de Contribuições
 
-## Grupo: A preencher
+## Grupo: [Nome do grupo]
 
 | Membro | Matrícula | Contribuições principais |
 |---|---|---|
-| A preencher | A preencher | A preencher com atividades reais |
+| João Paulo Martins Penha | 2653228 | Desenvolvimento, execução, validação e documentação da pipeline de ingestão. |
+
+## Contribuições individuais
+
+### João Paulo Martins Penha
+
+- Configuração do ambiente Databricks e integração com o GitHub.
+- Configuração da conexão com o MongoDB Atlas.
+- Preparação da infraestrutura no Unity Catalog.
+- Implementação e validação da pipeline parametrizada.
+- Validação da carga incremental, watermark e idempotência.
+- Validação das tabelas Bronze e dos registros de auditoria.
+- Execução dos três cenários obrigatórios de ingestão.
+- Organização dos notebooks e consultas de observabilidade.
+- Coleta das evidências de execução.
+- Documentação da arquitetura e das decisões técnicas.
 
 ## Detalhamento por commit
 
-> Para cada integrante, cole a saída de `git log --oneline --author="Nome"`.
+### João Paulo Martins Penha
 
-Não atribuir contribuições não realizadas. Declare o auxílio de IA conforme regras da disciplina.
+<!-- Inserir o histórico de commits após a finalização do projeto. -->
