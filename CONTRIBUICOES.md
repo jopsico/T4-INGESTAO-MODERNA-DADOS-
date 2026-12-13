@@ -63,11 +63,6 @@
 
 ### João Paulo Martins Penha
 
-
-## Detalhamento por commit
-
-### João Paulo Martins Penha
-
 Histórico obtido com:
 
 `git log --oneline --author="João Paulo Martins Penha"`

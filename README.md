@@ -65,7 +65,7 @@ notebooks/
     setup_catalog.py
     check_incremental.ipynb
     observability.sql
-    silver_movies.ipnyb
+    silver_movies.ipynb
 
 src/
     __init__.py
