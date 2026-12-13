@@ -1,3 +1,4 @@
+
 {
   "collections": [
     {
@@ -6,7 +7,19 @@
       "campo_watermark": null,
       "destino": "bronze.sample_mflix.movies",
       "projection": {},
-      "partitions": 2
+      "partitions": 2,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "title": "string",
+          "cast": "array",
+          "genres": "array",
+          "imdb": "object",
+          "tomatoes": "object"
+        }
+      }
     },
     {
       "collection": "comments",
@@ -14,7 +27,19 @@
       "campo_watermark": "date",
       "destino": "bronze.sample_mflix.comments",
       "projection": {},
-      "partitions": 2
+      "partitions": 2,
+      "contract": {
+        "required": {
+          "_id": "id",
+          "date": "datetime"
+        },
+        "optional": {
+          "movie_id": "id",
+          "name": "string",
+          "email": "string",
+          "text": "string"
+        }
+      }
     },
     {
       "collection": "users",
@@ -24,7 +49,16 @@
       "projection": {
         "password": 0
       },
-      "partitions": 1
+      "partitions": 1,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "name": "string",
+          "email": "string"
+        }
+      }
     },
     {
       "collection": "theaters",
@@ -32,7 +66,16 @@
       "campo_watermark": null,
       "destino": "bronze.sample_mflix.theaters",
       "projection": {},
-      "partitions": 1
+      "partitions": 1,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "theaterId": "integer",
+          "location": "object"
+        }
+      }
     },
     {
       "collection": "sessions",
@@ -42,7 +85,15 @@
       "projection": {
         "jwt": 0
       },
-      "partitions": 1
+      "partitions": 1,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "user_id": "string"
+        }
+      }
     },
     {
       "collection": "embedded_movies",
@@ -52,7 +103,17 @@
       "projection": {
         "plot_embedding": 0
       },
-      "partitions": 2
+      "partitions": 2,
+      "contract": {
+        "required": {
+          "_id": "id"
+        },
+        "optional": {
+          "title": "string",
+          "plot": "string",
+          "genres": "array"
+        }
+      }
     }
   ]
 }

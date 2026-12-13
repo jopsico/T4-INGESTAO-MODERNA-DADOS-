@@ -18,7 +18,11 @@ dbutils.library.restartPython()
 import sys
 from pathlib import Path
 
-dbutils.widgets.text("project_root", "")
+dbutils.widgets.text(
+    "project_root",
+    ""
+)
+
 dbutils.widgets.text("config_file", "collections.json")
 dbutils.widgets.text("collection", "all")
 
@@ -70,5 +74,16 @@ from pyspark.sql import functions as F
 display(
     spark.table(cfg["control_table"])
     .filter(F.col("_ingestion_id") == run_id)
+    .select(
+        "collection",
+        "load_type",
+        "qtd_lida_origem",
+        "qtd_gravada_destino",
+        "qtd_ja_existente",
+        "qtd_destino_acumulada",
+        "pct_nulos_source_id",
+        "qtd_ids_duplicados_lote",
+        "status"
+    )
     .orderBy("collection")
 )

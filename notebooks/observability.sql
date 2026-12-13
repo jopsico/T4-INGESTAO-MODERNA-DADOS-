@@ -63,3 +63,29 @@ SELECT
     end_time
 FROM bronze.sample_mflix.control_ingestion_log
 ORDER BY start_time DESC;
+
+-- COMMAND ----------
+
+SELECT
+    collection AS Colecao,
+    qtd_esperada_origem AS Esperados,
+    qtd_lida_origem AS Lidos,
+    qtd_gravada_destino AS Gravados,
+    qtd_ja_existente AS Existentes,
+    qtd_reconciliada AS Reconciliados,
+    status AS Status
+FROM bronze.sample_mflix.control_ingestion_log
+ORDER BY start_time, collection;
+
+-- COMMAND ----------
+
+SELECT
+    collection AS Colecao,
+    qtd_origem_acumulada AS Origem,
+    qtd_destino_acumulada AS Bronze,
+    pct_nulos_source_id AS Nulos_pct,
+    qtd_ids_duplicados_lote AS Duplicados,
+    qtd_quarentena AS Quarentena,
+    status AS Status
+FROM bronze.sample_mflix.control_ingestion_log
+ORDER BY start_time, collection;
